@@ -32,6 +32,10 @@
 - **玩法逻辑未改动。** 除作弊与显示功能外，游戏规则、AI、关卡数据都与上游一致，不开作弊器就是原版体验。
 - **可以和上游同步。** 改动集中在独立的模块里，不侵入上游的核心玩法代码，上游更新后可以合并进来。
 
+<div align="right">
+    <a href="#PvZ-Portable-Cheat">↑ 返回顶部</a>
+</div>
+
 ---
 
 ## 作弊器功能
@@ -88,6 +92,10 @@
 > - 游戏在**关卡进行中**时会拒绝操作，避免与游戏自己的存档写入冲突。请先回到主菜单。
 > - 下载会替换本机进度，操作前建议先确认云端那份是最新的。
 
+<div align="right">
+    <a href="#PvZ-Portable-Cheat">↑ 返回顶部</a>
+</div>
+
 ---
 
 ## 支持的平台
@@ -103,6 +111,10 @@
 | **iOS / iPadOS**    | 应用 Documents 目录（通过文件 App / Finder）               | 支持（需侧载未签名 IPA）          |
 | **Web (WASM)**      | 浏览器 IndexedDB（存档）；资源在运行时本地加载              | 支持（无面板/AI/WebDAV）          |
 | **Nintendo Switch** | `sdmc:/switch/PvZPortable`                               | *实体机可用*（Kenji-NX 启动即崩） |
+
+<div align="right">
+    <a href="#PvZ-Portable-Cheat">↑ 返回顶部</a>
+</div>
 
 ---
 
@@ -200,6 +212,10 @@
 > [!TIP]
 > 想自托管的话：从 [Releases](https://github.com/YuleBest/PvZ-Portable-Cheat/releases) 下载 WASM 压缩包并通过 HTTP 提供服务（例如 `python3 -m http.server`）。由于浏览器安全限制，直接用 `file://` 打开 `.html` 文件无法工作。
 
+<div align="right">
+    <a href="#PvZ-Portable-Cheat">↑ 返回顶部</a>
+</div>
+
 ---
 
 ## 注意事项
@@ -227,6 +243,10 @@
     > 解包后把 `extracted/properties/` 复制到 `main.pak` 所在目录即可。也可以用 `./pkt main.pak` 进入交互式模式，先 `ls` 看包内结构确认 `properties/` 的位置。
     >
     > 注意 `main.pak` 是 PopCap 的 pak 格式（文件内容经 XOR `0xF7` 混淆），普通的压缩工具无法打开。
+
+<div align="right">
+    <a href="#PvZ-Portable-Cheat">↑ 返回顶部</a>
+</div>
 
 ---
 
