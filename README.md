@@ -9,7 +9,7 @@
     <a href="#作弊器功能">作弊器功能</a> · <a href="#安装与使用">安装与使用</a> · <a href="#许可证与致谢">许可证与致谢</a>
     <br />
     <!-- logo -->
-    <img src="icon-readme.png?v=202612062137" alt="PvZ-Portable-Cheat" width="320">
+    <img src="icon-readme.webp" alt="PvZ-Portable-Cheat" width="320">
     <br />
     <i>
         这是 <a href="https://github.com/wszqkzqk/PvZ-Portable" target="_blank">PvZ-Portable</a> 的作弊器增强分支，加了一套作弊器和有趣的功能！

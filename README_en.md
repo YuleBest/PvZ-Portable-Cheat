@@ -9,7 +9,7 @@
     <a href="#cheat-features">Cheat Features</a> · <a href="#installation-and-usage">Installation and Usage</a> · <a href="#license-and-acknowledgments">License and Acknowledgments</a>
     <br />
     <!-- logo -->
-    <img src="icon-readme.png?v=202612062137" alt="PvZ-Portable-Cheat" width="320">
+    <img src="icon-readme.webp" alt="PvZ-Portable-Cheat" width="320">
     <br />
     <i>
         This is a cheat-enhanced fork of <a href="https://github.com/wszqkzqk/PvZ-Portable" target="_blank">PvZ-Portable</a>, adding a suite of cheats and handy utilities!
