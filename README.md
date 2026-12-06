@@ -1,6 +1,6 @@
 <div align="center">
     <h1 align="center">PvZ-Portable-Cheat</h1>
-    <a href="#重要提示">重要提示</a> · <a href="#作弊器功能">作弊器功能</a> · <a href="#安装与使用">安装与使用</a> · <a href="#许可证与致谢">许可证与致谢</a>
+    <a href="#作弊器功能">作弊器功能</a> · <a href="#安装与使用">安装与使用</a> · <a href="#许可证与致谢">许可证与致谢</a>
     <br />
     <img src="icon-readme.png?v=202612062137" alt="PvZ-Portable-Cheat" width="320">
     <br />
@@ -8,11 +8,16 @@
         这是 <a href="https://github.com/wszqkzqk/PvZ-Portable" target="_blank">PvZ-Portable</a> 的作弊器增强分支，加了一套作弊器和有趣的功能！
     </i>
     <br />
-    <a href="PROJECT.md">了解项目↗</a>丨<a href="DEVELOPMENT.md">加入开发↗</a>
+    <br />
+    <div>
+        <a href="PROJECT.md">了解项目↗</a>&nbsp;&nbsp;
+        <a href="#安装与使用">开始游戏!</a>&nbsp;&nbsp;
+        <a href="DEVELOPMENT.md">加入开发↗</a>
+    </div>
+    <br />
 </div>
 
 > [!IMPORTANT]
->
 > - **需要游戏素材：** 本仓库不含 PopCap Games 或 Electronic Arts 拥有版权的任何素材（图形、音频、字体）。要运行游戏，你必须提供合法购买的《植物大战僵尸：年度版》中的 `main.pak` 和 `properties/` 文件夹（[Steam](https://store.steampowered.com/app/3590/Plants_vs_Zombies_GOTY_Edition/) / [EA](https://www.ea.com/games/plants-vs-zombies/plants-vs-zombies)）。
 > - **代码来源：** 游戏引擎部分来自上游 PvZ-Portable 的净室实现，基于公开的社区研究资料（[植物大战僵尸吧](https://tieba.baidu.com/f?ie=utf-8&kw=%E6%A4%8D%E7%89%A9%E5%A4%A7%E6%88%98%E5%83%B5%E5%B0%B8)、[PvZ Wiki](https://wiki.pvz1.com/doku.php?id=home)、[PvZ Tools](https://pvz.tools/memory/)）手工重写，不含来自原始二进制的逆向代码。本分支只在此基础上增加功能，没有修改引擎的净室性质。
 > - **非商业与教育用途：** 本项目出于教育目的开发，聚焦跨平台移植、引擎现代化和多架构兼容。它与 PopCap Games 和 Electronic Arts 没有任何关联，也未获其授权或认可。
