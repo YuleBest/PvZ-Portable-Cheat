@@ -105,12 +105,12 @@
 
 ### 向导
 
-- [让 Agent 安装](#让 Agent 安装)
+- [让 Agent 安装](<#让 Agent 安装>)
 - [游戏素材与版本兼容](#游戏素材与版本兼容)
 - [桌面端（Linux、Windows、macOS、BSD 等）](#桌面端)
 - [Android 端](#Android)
-- [iOS / iPadOS 端](#iOS / iPadOS)
-- [网页端（浏览器 / WebAssembly）](#网页（浏览器 / WebAssembly）)
+- [iOS / iPadOS 端](<#iOS / iPadOS>)
+- [网页端（浏览器 / WebAssembly）](<#网页（浏览器 / WebAssembly）>)
 
 ---
 
