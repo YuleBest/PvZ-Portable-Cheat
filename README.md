@@ -1,7 +1,14 @@
 <div align="center">
+    <!-- title -->
     <h1 align="center">PvZ-Portable-Cheat</h1>
+    <!-- lang -->
+    <div>
+        <a href="README.md">🇨🇳 简体中文 · </a>
+        <a href="README_en.md">🇺🇸 English</a>
+    </div>
     <a href="#作弊器功能">作弊器功能</a> · <a href="#安装与使用">安装与使用</a> · <a href="#许可证与致谢">许可证与致谢</a>
     <br />
+    <!-- logo -->
     <img src="icon-readme.png?v=202612062137" alt="PvZ-Portable-Cheat" width="320">
     <br />
     <i>
