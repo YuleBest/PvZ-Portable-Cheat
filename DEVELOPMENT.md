@@ -157,8 +157,8 @@ python3 scripts/pvzp-v4-converter.py import level.yaml ~/.local/share/io.github.
 Release 正文由 `Build release notes` 步骤生成：tag 注解正文 + 提交列表（时间正序）+ compare 链接。因此**打 tag 时要写详细的 tag 说明**，它就是 Release 的更新日志：
 
 ```bash
-git tag -a 0.3.0-cheat.N -F /tmp/tag-message.txt
-git push origin 0.3.0-cheat.N
+git tag -a <上游版本>-cheat.N -F /tmp/tag-message.txt
+git push origin <上游版本>-cheat.N
 ```
 
 ### 签名

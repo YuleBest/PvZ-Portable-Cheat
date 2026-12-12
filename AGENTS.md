@@ -227,20 +227,20 @@ HTTP 线程**只读写 `std::atomic`**，不跨线程触碰游戏对象；所有
 git status --short
 
 # 2. 写 tag 说明（详细中文，不要一行了事）
-git tag -a 0.3.0-cheat.N -F /tmp/tag-message.txt
-git push origin 0.3.0-cheat.N
+git tag -a <上游版本>-cheat.N -F /tmp/tag-message.txt
+git push origin <上游版本>-cheat.N
 
 # 3. 等构建完成，核对 Release 的 9 个产物
 gh run view <RUN_ID> --json jobs
-gh release view 0.3.0-cheat.N --json assets
+gh release view <上游版本>-cheat.N --json assets
 ```
 
-版本号规则：`0.3.0-cheat.N`（从 `0.3.0-cheat.4` 起，替代旧的 `0.3.0-fork.N`）。
+版本号规则：`<上游版本>-cheat.N`（上游版本取当前分叉基点对应的上游 tag，如 `0.3.2-cheat.1`；旧的 `0.3.0-fork.N` 已停用）。上游发新版合并后，N 从 1 重新计数。
 
 **tag push 后构建没触发？** detach 之后 GitHub 的 tag 事件有时不派发。用 `workflow_dispatch` 指向 tag 补触发即可，`github.ref_type` 仍是 `tag`，Release 会正常生成：
 
 ```bash
-gh workflow run ci.yml --repo YuleBest/PvZ-Portable-Cheat --ref 0.3.0-cheat.N -f scope=all
+gh workflow run ci.yml --repo YuleBest/PvZ-Portable-Cheat --ref <上游版本>-cheat.N -f scope=all
 ```
 
 **`Deploy WebAssembly to GitHub Pages` 报「not allowed to deploy due to environment protection rules」？** 说明 `github-pages` 环境又加回了分支限制。已改为不限制（`deployment_branch_policy: null`），若被改回：
