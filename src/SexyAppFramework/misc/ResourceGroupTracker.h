@@ -19,22 +19,29 @@
  * along with PvZ-Portable. If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include "Coin.h"
-#include "Board.h"
-#include "Plant.h"
-#include "Zombie.h"
-#include "Cutscene.h"
-#include "GridItem.h"
-#include "Challenge.h"
-#include "LawnMower.h"
-#include "SeedPacket.h"
-#include "../LawnApp.h"
-#include "Projectile.h"
-#include "../Resources.h"
-#include "CursorObject.h"
-#include "ToolTipWidget.h"
-#include "MessageWidget.h"
-#include "../GameConstants.h"
-#include "Widget/GameButton.h"
-#include "misc/Debug.h"
-#include "graphics/Graphics.h"
+#ifndef PVZP_SEXYAPPFRAMEWORK_MISC_RESOURCEGROUPTRACKER_H
+#define PVZP_SEXYAPPFRAMEWORK_MISC_RESOURCEGROUPTRACKER_H
+
+#include <string>
+#include <vector>
+
+namespace Sexy
+{
+
+class ResourceGroupTracker
+{
+	std::vector<std::string> mGroups;
+
+public:
+	ResourceGroupTracker() = default;
+	~ResourceGroupTracker() { Release(); }
+	ResourceGroupTracker(const ResourceGroupTracker&) = delete;
+	ResourceGroupTracker& operator=(const ResourceGroupTracker&) = delete;
+
+	bool					Acquire(const std::string& theGroup);
+	void					Release();
+};
+
+}
+
+#endif // PVZP_SEXYAPPFRAMEWORK_MISC_RESOURCEGROUPTRACKER_H

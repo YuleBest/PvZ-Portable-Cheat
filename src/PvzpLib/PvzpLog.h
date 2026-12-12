@@ -19,26 +19,31 @@
  * along with PvZ-Portable. If not, see <https://www.gnu.org/licenses/>.
  */
 
-#include <stdio.h>
-#include <stdlib.h>
+#ifndef PVZP_PVZPLIB_PVZPLOG_H
+#define PVZP_PVZPLIB_PVZPLOG_H
 
-int main() {
-	FILE *fp = fopen("main.pak", "rb");
+#include <cstdint>
+#include <ctime>
+#include <format>
+#include <string_view>
+#include "misc/Log.h"
 
-	fseek(fp, 0, SEEK_END);
-	size_t size = ftell(fp);
-	rewind(fp);
-
-	char *ptr = malloc(size);
-	fread(ptr, 1, size, fp);
-	fclose(fp);
-
-	for (int i = 0; i < size; i++)
-		ptr[i] = (ptr[i]) ^ 0xF7; // 'Decrypt'
-
-	FILE *wp = fopen("main.unpak", "wb");
-	fwrite(ptr, 1, size, wp);
-	fclose(wp);
-	free(ptr);
-	return 0;
+template<typename... Args>
+void				PvzpLogLn(std::format_string<Args...> theFmt, Args&&... theArgs)
+{
+	Sexy::DispatchLogLn(Sexy::SexyLogPriority::Info, std::vformat(theFmt.get(), std::make_format_args(theArgs...)));
 }
+
+template<typename... Args>
+void				PvzpTraceWithoutSpamming(std::format_string<Args...> theFmt, Args&&... theArgs)
+{
+	static uint64_t gLastTraceTime = 0LL;
+	uint64_t aTime = std::time(nullptr);
+	if (aTime <= gLastTraceTime) // at most one trace per second
+		return;
+
+	gLastTraceTime = aTime;
+	Sexy::DispatchLogLn(Sexy::SexyLogPriority::Info, std::vformat(theFmt.get(), std::make_format_args(theArgs...)));
+}
+
+#endif // PVZP_PVZPLIB_PVZPLOG_H

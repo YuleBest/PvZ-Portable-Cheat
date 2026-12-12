@@ -27,16 +27,12 @@
 #include "AlmanacDialog.h"
 #include "../../Resources.h"
 #include "../System/Music.h"
-#include "../../GameConstants.h"
 #include "../System/PlayerInfo.h"
-#include "../System/ProfileMgr.h"
-#include "../../PvzpLib/PvzpFoley.h"
-#include "../../PvzpLib/PvzpDebug.h"
 #include "graphics/Font.h"
 #include "../../PvzpLib/Reanimator.h"
 #include "../../PvzpLib/PvzpParticle.h"
-#include "widget/Dialog.h"
 #include "widget/WidgetManager.h"
+#include "graphics/Graphics.h"
 
 Rect aBackButtonRect = { 120, 35, 130, 80 };
 

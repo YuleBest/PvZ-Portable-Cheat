@@ -28,17 +28,18 @@
 #include "../ConstEnums.h"  // PvzpCurves, DrawStringJustification
 #include "../GameConstants.h"
 #include "../SexyAppFramework/Common.h"
+#include "graphics/Color.h"
 #include "PvzpDebug.h"
 #include "misc/ResourceManager.h"
 
 struct PvzpAllocator;
 namespace Sexy
 {
-	class Graphics;
-	class SexyMatrix;
-	class SexyMatrix3;
-	class SexyVector2;
-	class MemoryImage;
+class Graphics;
+class SexyMatrix;
+class SexyMatrix3;
+class SexyVector2;
+class MemoryImage;
 };
 //using namespace std;
 using namespace Sexy;
@@ -91,11 +92,11 @@ public:
 	bool				FindImagePath(Image* theImage, std::string* thePath);
 	bool 				FindFontPath(_Font* theFont, std::string* thePath);
 	void				AddImageToMap(SharedImageRef* theImage, const std::string& thePath);
+	void				DeleteResources(const std::string& theGroup) override;
+	bool				LoadResources(const std::string& theGroup) override;
 	bool				PvzpLoadNextResource();
-	bool				PvzpLoadResources(const std::string& theGroup);
 };
 
-bool			PvzpLoadResources(const std::string& theGroup);
 bool			PvzpLoadNextResource();
 void					PvzpAddImageToMap(SharedImageRef* theImage, const std::string& thePath);
 bool					PvzpFindImagePath(Image* theImage, std::string* thePath);

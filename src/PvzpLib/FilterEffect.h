@@ -28,8 +28,8 @@
 
 namespace Sexy
 {
-	class Image;
-	class MemoryImage;
+class Image;
+class MemoryImage;
 }
 using namespace Sexy;
 
@@ -53,5 +53,6 @@ void     FilterEffectDoLessWashedOut(MemoryImage* theImage);
 void                FilterEffectDoWhite(MemoryImage* theImage);
 MemoryImage*        FilterEffectCreateImage(Image* theImage, FilterEffect theFilterEffect);
 Image*              FilterEffectGetImage(Image* theImage, FilterEffect theFilterEffect);
+void                FilterEffectRemoveImage(Image* theImage);
 
 #endif

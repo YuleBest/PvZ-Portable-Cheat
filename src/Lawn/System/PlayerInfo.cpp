@@ -26,6 +26,7 @@
 #include <algorithm>
 #include "PlayerInfo.h"
 #include "../LawnCommon.h"
+#include "../../PvzpLib/PvzpLog.h"
 #include "../Widget/ChallengeScreen.h"
 #include "../../PvzpLib/PvzpDebug.h"
 #include "../../PvzpLib/PvzpCommon.h"
@@ -219,7 +220,7 @@ void PlayerInfo::LoadDetails()
 	{
 		Buffer aBuffer;
 		std::string aFileName = GetAppDataPath(std::format("userdata/user{}.dat", mId));
-		if (!gSexyAppBase->ReadBufferFromFile(aFileName, &aBuffer, false))
+		if (!gSexyAppBase->ReadBufferFromFile(aFileName, &aBuffer))
 		{
 			return;
 		}

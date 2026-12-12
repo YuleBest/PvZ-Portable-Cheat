@@ -26,13 +26,30 @@
 #include <memory>
 #include <iterator>
 #include <vector>
+#include "Board.h"
 #include "ZenGarden.h"
-#include "BoardInclude.h"
+#include "Coin.h"
+#include "Plant.h"
+#include "Zombie.h"
+#include "Cutscene.h"
+#include "GridItem.h"
+#include "Challenge.h"
+#include "LawnMower.h"
+#include "SeedPacket.h"
+#include "Projectile.h"
+#include "CursorObject.h"
+#include "ToolTipWidget.h"
+#include "MessageWidget.h"
 #include "LawnCommon.h"
+#include "../PvzpLib/PvzpLog.h"
 #include "FileSystem.h"
+#include "../LawnApp.h"
+#include "../Resources.h"
+#include "../GameConstants.h"
 #include "System/Music.h"
 #include "System/SaveGame.h"
 #include "Widget/LawnDialog.h"
+#include "Widget/GameButton.h"
 #include "System/PlayerInfo.h"
 #include "System/PoolEffect.h"
 #include "System/TypingCheck.h"
@@ -44,20 +61,19 @@
 #include "../PvzpLib/PvzpFoley.h"
 #include "Widget/SeedChooserScreen.h"
 #include "../PvzpLib/Attachment.h"
+#include "../PvzpLib/FilterEffect.h"
 #include "../PvzpLib/Reanimator.h"
 #include "widget/Dialog.h"
 #include "misc/MTRand.h"
 #include "../PvzpLib/PvzpParticle.h"
 #include "../PvzpLib/EffectSystem.h"
 #include "../PvzpLib/PvzpStringFile.h"
+#include "graphics/Graphics.h"
 #include "graphics/ImageFont.h"
 #include "sound/SoundManager.h"
 #include "widget/ButtonWidget.h"
 #include "widget/WidgetManager.h"
 #include "sound/SoundInstance.h"
-
-//#define SEXY_PERF_ENABLED
-#include "misc/PerfTimer.h"
 #include "Widget/AchievementsScreen.h"
 
 constexpr const int ZOMBIE_COUNTDOWN_FIRST_WAVE = 1800;
@@ -258,6 +274,16 @@ void Board::DisposeBoard()
 	mApp->mZenGarden->mBoard = nullptr;
 	mApp->CrazyDaveDie();
 	mApp->mEffectSystem->EffectSystemFreeAll();
+
+	// A replacement board may reuse these groups before this widget is destroyed.
+	mResourceGroups.Release();
+	if (mCutScene)
+		mCutScene->mResourceGroups.Release();
+#ifdef PVZP_LOW_MEMORY
+	ReanimatorFreeUnusedDefinitions();
+	FilterEffectDisposeForApp();
+	mApp->DiscardReloadableImageBits();
+#endif
 }
 
 bool Board::AreEnemyZombiesOnScreen()
@@ -788,39 +814,41 @@ int Board::GetLevelRandSeed()
 
 void Board::LoadBackgroundImages()
 {
+	mResourceGroups.Release();
+
 	switch (mBackground)
 	{
 	case BackgroundType::BACKGROUND_1_DAY:
-		mLoadedResourceNames.push_back("DelayLoad_Background1");
+		mResourceGroups.Acquire("DelayLoad_Background1");
 		if ((mApp->IsAdventureMode() && mLevel <= 4) || mApp->mGameMode == GameMode::GAMEMODE_CHALLENGE_RESODDED)
 		{
-			mLoadedResourceNames.push_back("DelayLoad_BackgroundUnsodded");
+			mResourceGroups.Acquire("DelayLoad_BackgroundUnsodded");
 		}
 		break;
 
 	case BackgroundType::BACKGROUND_2_NIGHT:
-		mLoadedResourceNames.push_back("DelayLoad_Background2");
+		mResourceGroups.Acquire("DelayLoad_Background2");
 		break;
 
 	case BackgroundType::BACKGROUND_3_POOL:
-		mLoadedResourceNames.push_back("DelayLoad_Background3");
+		mResourceGroups.Acquire("DelayLoad_Background3");
 		break;
 
 	case BackgroundType::BACKGROUND_4_FOG:
-		mLoadedResourceNames.push_back("DelayLoad_Background4");
+		mResourceGroups.Acquire("DelayLoad_Background4");
 		break;
 
 	case BackgroundType::BACKGROUND_5_ROOF:
-		mLoadedResourceNames.push_back("DelayLoad_Background5");
+		mResourceGroups.Acquire("DelayLoad_Background5");
 		break;
 
 	case BackgroundType::BACKGROUND_6_BOSS:
-		mLoadedResourceNames.push_back("DelayLoad_Background6");
+		mResourceGroups.Acquire("DelayLoad_Background6");
 		break;
 
 	case BackgroundType::BACKGROUND_GREENHOUSE:
-		mLoadedResourceNames.push_back("DelayLoad_GreenHouseGarden");
-		mLoadedResourceNames.push_back("DelayLoad_GreenHouseOverlay");
+		mResourceGroups.Acquire("DelayLoad_GreenHouseGarden");
+		mResourceGroups.Acquire("DelayLoad_GreenHouseOverlay");
 		break;
 
 	case BackgroundType::BACKGROUND_TREEOFWISDOM:
@@ -828,21 +856,18 @@ void Board::LoadBackgroundImages()
 		break;
 
 	case BackgroundType::BACKGROUND_ZOMBIQUARIUM:
-		mLoadedResourceNames.push_back("DelayLoad_Zombiquarium");
-		mLoadedResourceNames.push_back("DelayLoad_GreenHouseOverlay");
+		mResourceGroups.Acquire("DelayLoad_Zombiquarium");
+		mResourceGroups.Acquire("DelayLoad_GreenHouseOverlay");
 		break;
 
 	case BackgroundType::BACKGROUND_MUSHROOM_GARDEN:
-		mLoadedResourceNames.push_back("DelayLoad_MushroomGarden");
+		mResourceGroups.Acquire("DelayLoad_MushroomGarden");
 		break;
 
 	default:
 		PVZP_ASSERT(false);
 		break;
 	}
-
-	for (std::string& resource : mLoadedResourceNames)
-		PvzpLoadResources(resource.c_str());
 }
 
 void Board::PickBackground()

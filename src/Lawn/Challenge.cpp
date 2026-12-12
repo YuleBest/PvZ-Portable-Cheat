@@ -46,7 +46,6 @@
 #include "../PvzpLib/PvzpCommon.h"
 #include "graphics/Font.h"
 #include "../PvzpLib/Reanimator.h"
-#include "misc/Debug.h"
 #include "misc/MTRand.h"
 #include "../PvzpLib/PvzpParticle.h"
 #include "../PvzpLib/EffectSystem.h"
@@ -3192,8 +3191,7 @@ GridItem* Challenge::GetPortalLeftRight(int theGridX, int theGridY, int theToLef
 		int aIsDir = (aPortalX > theGridX) ^ theToLeft;
 		if (aGridItem->IsOpenPortal() && aIsDir && aGridItem->mGridY == theGridY)
 		{
-			int aIsCls = (aGridItemRecord->mGridX > aPortalX) ^ theToLeft;
-			if (!aGridItemRecord || aIsCls)
+			if (!aGridItemRecord || ((aGridItemRecord->mGridX > aPortalX) ^ theToLeft))
 			{
 				aGridItemRecord = aGridItem;
 			}

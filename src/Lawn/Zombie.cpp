@@ -39,12 +39,14 @@
 #include "Widget/AlmanacDialog.h"
 #include "../PvzpLib/PvzpFoley.h"
 #include "../PvzpLib/PvzpDebug.h"
+#include "../PvzpLib/PvzpLog.h"
 #include "../PvzpLib/PvzpCommon.h"
 #include "../PvzpLib/Reanimator.h"
 #include "../PvzpLib/Attachment.h"
 #include "../PvzpLib/PvzpParticle.h"
 #include <algorithm>
 #include <iterator>
+#include "graphics/Graphics.h"
 
 constexpr const int ZOMBIE_START_RANDOM_OFFSET = 40;
 constexpr const int BUNGEE_ZOMBIE_HEIGHT = 3000;
@@ -7377,7 +7379,7 @@ void Zombie::BobsledBurn()
 	aLeaderZombie->ApplyBurn();
 	for (int i = 0; i < NUM_BOBSLED_FOLLOWERS; i++)
 	{
-		mBoard->ZombieGet(aLeaderZombie->mFollowerZombieID[i])->DieNoLoot();
+		mBoard->ZombieGet(aLeaderZombie->mFollowerZombieID[i])->ApplyBurn();
 	}
 }
 
@@ -7404,16 +7406,16 @@ void Zombie::BungeeDropPlant()
 
 void Zombie::BungeeDie()
 {
+	if (!mBoard)
+		return;
+
 	BungeeDropPlant();
 
-	if (mBoard)  // null check added for safety; DataArrayTryToGet() does not dereference mBoard
+	Plant* aPlant = mBoard->mPlants.DataArrayTryToGet(static_cast<unsigned int>(mTargetPlantID));
+	if (aPlant)
 	{
-		Plant* aPlant = mBoard->mPlants.DataArrayTryToGet(static_cast<unsigned int>(mTargetPlantID));
-		if (aPlant)
-		{
-			mBoard->mPlantsEaten++;
-			aPlant->Die();
-		}
+		mBoard->mPlantsEaten++;
+		aPlant->Die();
 	}
 
 	Zombie* aZombie = mBoard->ZombieTryToGet(mRelatedZombieID);

@@ -34,6 +34,7 @@
 #include <mutex>
 #include <vector>
 #include <memory>
+#include "misc/Log.h"
 
 constexpr const int MAX_VERTICES = 16384;
 
@@ -1161,8 +1162,6 @@ GLInterface::GLInterface(SexyAppBase* theApp)
 	mDisplayWidth  = mWidth;
 	mDisplayHeight = mHeight;
 	mPresentationRect = Rect(0, 0, mWidth, mHeight);
-	mRefreshRate = 60;
-	mMillisecondsPerFrame = 1000 / mRefreshRate;
 	mNextCursorX = mNextCursorY = 0;
 	mCursorX = mCursorY = 0;
 

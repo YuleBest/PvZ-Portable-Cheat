@@ -23,18 +23,15 @@
  */
 
 #include "Common.h"
+#include "misc/Log.h"
 #include "FileSystem.h"
 #include "misc/MTRand.h"
 #include <algorithm>
 #include <cctype>
 #include <cstdlib>
-#include <filesystem>
-#include <chrono>
 #include <fstream>
 #include <mutex>
 #include <SDL3/SDL.h>
-
-#include "misc/PerfTimer.h"
 
 bool Sexy::gDebug = false;
 static Sexy::MTRand gMTRand;

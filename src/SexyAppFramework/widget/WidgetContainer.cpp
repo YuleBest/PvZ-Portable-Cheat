@@ -28,6 +28,7 @@
 #include "Widget.h"
 #include "misc/Debug.h"
 #include <algorithm>
+#include "graphics/Graphics.h"
 
 using namespace Sexy;
 
@@ -533,28 +534,6 @@ void WidgetContainer::UpdateAll(ModalFlags* theFlags)
 			theFlags->mIsOver = true;
 
 		aWidget->UpdateAll(theFlags);
-
-		if (!mUpdateIteratorModified)
-			++mUpdateIterator;
-	}
-
-	mUpdateIteratorModified = true; // prevent incrementing iterator off the end of the list
-}
-
-void WidgetContainer::UpdateFAll(ModalFlags* theFlags, float theFrac)
-{
-	AutoModalFlags anAutoModalFlags(theFlags, mWidgetFlagsMod);
-
-	mUpdateIterator = mWidgets.begin();
-	while (mUpdateIterator != mWidgets.end())
-	{
-		mUpdateIteratorModified = false;
-
-		Widget* aWidget = *mUpdateIterator;
-		if (aWidget == mWidgetManager->mBaseModalWidget)
-			theFlags->mIsOver = true;
-
-		aWidget->UpdateFAll(theFlags, theFrac);
 
 		if (!mUpdateIteratorModified)
 			++mUpdateIterator;

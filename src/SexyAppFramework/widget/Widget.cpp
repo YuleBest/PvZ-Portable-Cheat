@@ -28,7 +28,6 @@
 #include "graphics/Font.h"
 #include "graphics/Image.h"
 #include "SexyAppBase.h"
-#include "misc/Debug.h"
 #include "misc/ResourceManager.h"
 #include <memory>
 
@@ -52,10 +51,7 @@ Widget::Widget()
 	mTabNext = nullptr;
 }
 
-Widget::~Widget()
-{
-	gSexyAppBase->mResourceManager->ReleaseTrackedResources(mLoadedResourceNames);
-}
+Widget::~Widget() = default;
 
 void Widget::WidgetRemovedHelper()
 {

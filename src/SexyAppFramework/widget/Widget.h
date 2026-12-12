@@ -28,14 +28,19 @@
 #include "Common.h"
 #include "graphics/Color.h"
 #include "Insets.h"
-#include "graphics/Graphics.h"
 #include "misc/KeyCodes.h"
+#include "misc/Point.h"
+#include "misc/Rect.h"
+#include "misc/ResourceGroupTracker.h"
 #include "WidgetContainer.h"
 
 namespace Sexy
 {
 
 class WidgetManager;
+class Graphics;
+class Image;
+class _Font;
 
 class Widget : public WidgetContainer
 {
@@ -56,7 +61,7 @@ public:
 
 	static bool				mWriteColoredString;  // controls whether ^color^ works in calls to WriteString
 
-	std::vector<std::string> mLoadedResourceNames; // headshot2017: for unloading resources on destructor
+	ResourceGroupTracker	mResourceGroups;
 
 	void					WidgetRemovedHelper();
 

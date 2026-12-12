@@ -29,7 +29,7 @@
 class LawnApp;
 namespace Sexy
 {
-	class MusicInterface;
+class MusicInterface;
 };
 
 enum MusicTune : int32_t
@@ -124,7 +124,6 @@ public:
 	void				FadeOut(int theFadeOutDuration);
 	void						SetupVolumeForTune(MusicTune theMusicTune, float theDrumsVolume, float theHihatsVolume);
 	int				GetMusicOrder(MusicFile theMusicFile);
-	void						MusicCreditScreenInit();
 };
 
 #endif

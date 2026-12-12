@@ -44,6 +44,7 @@
 #include <memory>
 #include <type_traits>
 #include <vector>
+#include "../../PvzpLib/PvzpLog.h"
 
 static constexpr const char* FILE_COMPILE_TIME_STRING = "Jul  2 201011:47:03"; // save files are tied to this exact timestamp string
 static constexpr const uint32_t SAVE_FILE_MAGIC_NUMBER = 0xFEEDDEAD;
@@ -2217,7 +2218,7 @@ static void FixBoardAfterLoad(Board* theBoard)
 static bool LawnLoadGameV4(Board* theBoard, const std::string& theFilePath)
 {
 	Buffer aBuffer;
-	if (!gSexyAppBase->ReadBufferFromFile(theFilePath, &aBuffer, false))
+	if (!gSexyAppBase->ReadBufferFromFile(theFilePath, &aBuffer))
 		return false;
 	if (static_cast<uint32_t>(aBuffer.GetDataLen()) < sizeof(SaveFileHeaderV4))
 		return false;
@@ -2739,7 +2740,7 @@ bool LawnLoadGame(Board* theBoard, const std::string& theFilePath)
 	SaveGameContext aContext;
 	aContext.mFailed = false;
 	aContext.mReading = true;
-	if (!gSexyAppBase->ReadBufferFromFile(theFilePath, &aContext.mBuffer, false))
+	if (!gSexyAppBase->ReadBufferFromFile(theFilePath, &aContext.mBuffer))
 	{
 		return false;
 	}
