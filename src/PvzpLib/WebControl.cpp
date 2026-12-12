@@ -13,6 +13,7 @@
 #include "../Lawn/System/PlayerInfo.h"
 #include "Lineup.h"
 #include "AiClient.h"
+#include "PvzpLog.h"	// PvzpLogLn（上游 #554 已从 Common.h 拆到独立头）
 #include "../SexyAppFramework/FileSystem.h"
 
 #include <algorithm>
